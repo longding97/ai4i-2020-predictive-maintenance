@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.env
+.venv/
+venv/
+.streamlit/secrets.toml
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# Redundant full export (train+test already in repo)
+ai4i2020.csv

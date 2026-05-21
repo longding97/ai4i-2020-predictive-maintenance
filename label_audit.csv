@@ -1,0 +1,28 @@
+split,UDI,Product ID,Type,Machine failure,TWF,HDF,PWF,OSF,RNF,any_failure_flag,suspect_reason,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min]
+test,1222,M16081,M,0,0,0,0,0,1,1,failure=0 but subtype flag=1,297.0,308.3,1399,46.4,132
+test,1303,L48482,L,0,0,0,0,0,1,1,failure=0 but subtype flag=1,298.6,309.8,1505,45.7,144
+test,1438,H30851,H,1,0,0,0,0,0,0,failure=1 but all subtype flags=0,298.8,309.9,1439,45.2,40
+test,2560,L49739,L,0,0,0,0,0,1,1,failure=0 but subtype flag=1,299.3,309.0,1447,50.4,140
+test,5537,M20396,M,1,0,0,0,0,0,0,failure=1 but all subtype flags=0,302.3,311.8,1363,54.0,119
+test,5554,L52733,L,0,0,0,0,0,1,1,failure=0 but subtype flag=1,302.5,311.9,1306,59.7,172
+test,5640,L52819,L,0,0,0,0,0,1,1,failure=0 but subtype flag=1,302.6,312.1,1668,28.7,180
+test,7869,H37282,H,0,0,0,0,0,1,1,failure=0 but subtype flag=1,300.4,311.9,1438,46.7,41
+test,8507,L55686,L,1,0,0,0,0,0,0,failure=1 but all subtype flags=0,298.4,309.6,1710,27.3,163
+train,1749,H31162,H,0,0,0,0,0,1,1,failure=0 but subtype flag=1,298.4,307.7,1626,31.1,166
+train,2073,L49252,L,0,0,0,0,0,1,1,failure=0 but subtype flag=1,299.6,309.5,1570,35.5,189
+train,2750,M17609,M,1,0,0,0,0,0,0,failure=1 but all subtype flags=0,299.7,309.2,1685,28.9,179
+train,3066,M17925,M,0,0,0,0,0,1,1,failure=0 but subtype flag=1,300.1,309.2,1687,27.7,95
+train,3453,H32866,H,0,0,0,0,0,1,1,failure=0 but subtype flag=1,301.6,310.5,1602,32.3,2
+train,4045,M18904,M,1,0,0,0,0,0,0,failure=1 but all subtype flags=0,301.9,310.9,1419,47.7,20
+train,4685,M19544,M,1,0,0,0,0,0,0,failure=1 but all subtype flags=0,303.6,311.8,1421,44.8,101
+train,5472,L52651,L,0,0,0,0,0,1,1,failure=0 but subtype flag=1,302.7,312.3,1346,61.2,170
+train,5490,L52669,L,0,0,0,0,0,1,1,failure=0 but subtype flag=1,302.6,312.1,1499,35.0,215
+train,5496,H34909,H,0,0,0,0,0,1,1,failure=0 but subtype flag=1,302.9,312.5,1357,55.0,12
+train,5510,L52689,L,0,0,0,0,0,1,1,failure=0 but subtype flag=1,302.8,312.2,1509,36.5,52
+train,5942,L53121,L,1,0,0,0,0,0,0,failure=1 but all subtype flags=0,300.6,310.7,1438,48.5,78
+train,6092,L53271,L,0,0,0,0,0,1,1,failure=0 but subtype flag=1,300.9,310.7,1412,57.5,16
+train,6479,L53658,L,1,0,0,0,0,0,0,failure=1 but all subtype flags=0,300.5,309.8,1663,29.1,145
+train,6914,L54093,L,0,0,0,0,0,1,1,failure=0 but subtype flag=1,300.8,311.2,1481,38.5,181
+train,6961,L54140,L,0,0,0,0,0,1,1,failure=0 but subtype flag=1,300.7,311.0,1413,52.0,91
+train,7489,L54668,L,0,0,0,0,0,1,1,failure=0 but subtype flag=1,300.3,311.7,1545,43.5,160
+train,9016,L56195,L,1,0,0,0,0,0,0,failure=1 but all subtype flags=0,297.2,308.1,1431,49.7,210
