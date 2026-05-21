@@ -73,6 +73,28 @@ def get_deployed_estimator():
     return None
 
 
+def _pipeline_for_feature_analysis(model):
+    """Map deployed estimator to a fitted Pipeline (prep + clf).
+
+    v2 deploys ``VotingClassifier`` (weighted soft voting); each base estimator
+    is a Pipeline. SHAP uses the highest-weight base model — same here.
+    """
+    from sklearn.ensemble import VotingClassifier
+
+    if hasattr(model, "named_steps") and "prep" in model.named_steps:
+        return model
+    if isinstance(model, VotingClassifier):
+        weights = getattr(model, "weights", None)
+        if weights is None:
+            idx = 0
+        else:
+            idx = int(np.argmax(np.asarray(weights, dtype=float)))
+        return model.estimators_[idx]
+    raise TypeError(
+        f"Feature analysis expects Pipeline or VotingClassifier, got {type(model).__name__}"
+    )
+
+
 def load_shap_cache() -> dict | None:
     if not SHAP_CACHE_PATH.exists():
         return None
@@ -269,7 +291,7 @@ def pairwise_model_tests(
 
 
 def get_transformed_feature_names(model) -> list[str]:
-    prep = model.named_steps["prep"]
+    prep = _pipeline_for_feature_analysis(model).named_steps["prep"]
     try:
         return list(prep.get_feature_names_out())
     except Exception:
@@ -279,8 +301,9 @@ def get_transformed_feature_names(model) -> list[str]:
 def compute_feature_importance(
     model, X: pd.DataFrame, y: pd.Series, *, n_repeats: int = 8
 ) -> pd.DataFrame:
-    prep = model.named_steps["prep"]
-    clf = model.named_steps["clf"]
+    pipeline = _pipeline_for_feature_analysis(model)
+    prep = pipeline.named_steps["prep"]
+    clf = pipeline.named_steps["clf"]
     names = list(prep.get_feature_names_out())
     X_t = prep.transform(X)
 
